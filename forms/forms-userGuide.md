@@ -1,401 +1,774 @@
-# Forms Module User Guide
+# Base-tenant
+ 
+# Forms user guide
+ 
+**Application:** Base-tenant
+ 
+**Module:** Form
+ 
+**Last Updated:** 14.12.2026
+ 
+**Document version:** 1.0
+ 
+---
+# Forms module user guide
 
-## 1. Overview
+## 1. Introduction
 
-* The Forms module is used to create and configure forms and response
-pages in the application. A form contains sections and fields that
-collect information from users. A response page is used to display a
-page after a form-related action.
+The Forms module allows users to create forms and response pages inside the application. A form is made up of sections and fields that collect information from a person who opens it. Instead of creating a separate form page for every business process, users can configure the form they need by choosing its fields, arranging its sections and deciding how the form should look and behave.
 
-* The module provides a form builder where users can add fields, arrange
-sections, configure steps, set the form appearance, add custom header
-and footer content, and preview the result before using it.
+The module provides a visual form builder. Users can create a form, connect it to an application module, add and configure fields, arrange the form layout, customize the header and footer, select a theme, define rules, preview the result and share the form through the available link settings.
 
-## 2. Purpose
+The Forms module supports two form types:
 
-* The purpose of the Forms module is to let users create forms based on
-the information they need to collect, without building each form page
-separately.
+- **Form** – used to collect information from a user. A Form is connected to an application module.
+- **Response page** – used to display a response page as part of a form-related process. A linked module is not required for this type.
 
-Users can:
+The options displayed on the configuration page depend on the type selected during form creation.
 
--   Create a form and connect it to an application module.
--   Add fields to sections and arrange them on the page.
--   Configure single-column or two-column section layouts.
--   Group fields into single or repeatable data sections.
--   Split a form into multiple steps.
--   Configure field labels, required status, visibility, validation and
-    other field settings.
--   Add custom HTML, CSS and JavaScript to the form header and footer.
--   Change the form theme.
--   Configure actions that run when the form loads or is submitted.
--   Preview the form.
--   Share a form using its available link settings.
+## 2. Purpose of the Forms module
 
-## 3. Form Types
+The purpose of the Forms module is to give application users a way to create and maintain forms that match their information-collection requirements.
 
-The module provides two types.
+For example, an organization may need to collect equipment requests, customer details, order information or other business data. The user can create a form for that purpose, add the information fields, group related fields into sections and connect the form to the relevant application module.
 
-1. **Form**
+The module helps users to:
 
-Form -> Collects information from the user -> Includes the form body, sections, fields, steps, preview and sharing options -> A linked module is required.
+- Create forms for different business processes.
+- Connect a form to the application module that it belongs to.
+- Collect information using suitable field types.
+- Group related fields into sections so that the form is easier to understand.
+- Arrange fields in one-column or two-column layouts.
+- Collect one set of information or allow multiple entries in a repeatable section.
+- Divide a long form into steps.
+- Configure field labels, required settings, visibility and validation.
+- Add custom content to the form header and footer.
+- Customize the form's primary, secondary and hover colours.
+- Configure actions that run when the form loads or is submitted.
+- Preview the form before making it available to users.
+- Share a form using the link options available in the application.
 
-2. **Response page**
+The Forms module is intended to make form creation configurable through the application interface. Users should still make sure that the fields, rules and custom scripts they configure match the business process and have been tested before the form is used.
 
-Response page -> Displays a response page for a form-related flow -> Does not use a linked module -> The body builder and form sharing options are not displayed in the same way as a normal form.
+## 3. Form capabilities
 
-*Note:* The type is selected when the form is created. It determines which
-configuration options are available on the configuration page.
+### 3.1 Form creation and management
 
-## 4. Current Mode of Operation
-This section explains the activities available in the Forms module.
+Users can create a Form or a Response page by entering its basic details. Created items appear in the Forms table, where users can find and open a form for configuration. The landing page also provides search, filters, table sorting, pagination and row-level actions.
 
-### 4.1 Create a form
+### 3.2 Configurable form structure
 
-When creating a form, enter the basic details:
+A form can contain a header, a body and a footer. The body is organized into sections, and each section can contain fields. Users can add, edit, remove and rearrange sections and fields.
 
-**Name**             ->       Name used to identify the form.
+### 3.3 Section layouts and repeatable data
 
-**Type**             ->       Select Form or Response page.
+Sections can use a one-column or two-column layout. A section can also be configured to hold either one set of values or multiple entries:
 
-**Linked module**    ->       Select the application module connected to the form. This field is shown for Form type.
+- **Object** – use this when the section represents one set of information, such as one set of contact details.
+- **Array** – use this when the user may need to enter multiple sets of information, such as several items or addresses.
+- **Expandable array** – use this when repeated entries should be presented in an expandable section.
+- **Non-expandable array** – use this when repeated entries should be displayed without the expandable section presentation.
 
-**Status**           ->       Select the form status, such as Draft or Active, from the available status options.
+The expandable option applies to array sections. Choose the data layout according to the information the form needs to collect.
 
-**Description**      ->       Enter a short description of the form. The field allows up to 100 characters.
+### 3.4 Field configuration
 
-* The selected type controls which fields and builder options are shown
-after the form is created.
+Each field has settings that determine how it is identified, displayed and used. Depending on the selected input type, users can configure its field name, label, description, required status, visibility, read-only behaviour, tooltip and other type-specific options.
 
-### 4.2 Configure the form template
+The field configuration panel also provides separate tabs for Visibility rule, Field validation and Custom logic.
 
-The Template tab is used to build the form page. It contains the header
-and body areas.
+### 3.5 Form steps
 
-#### Header
+A form can be divided into multiple steps. Users can add steps, change their names, reorder them and delete steps, provided at least one step remains. The selected step is used while configuring that step's header and body.
 
-The header appears at the top of the selected form step. A user can add
-one header for a step and edit or delete the configured header.
+### 3.6 Header and footer customization
 
-The header configuration contains:
+Users can add custom HTML, CSS and JavaScript to the header and footer. This allows additional content and styling to appear around the form body. The header and footer are configured separately.
 
-**Header name**   -> Name used to identify the header configuration. This field is required.
+### 3.7 Theme and rules
 
-**Description**   -> Short description of the header.
+The Theme tab provides controls for the form's primary, secondary and hover colours. The Rules tab provides Onload and Onsubmit script areas for form-level behaviour.
 
-**Input type**    -> Identifies the content as a Custom element. This is read-only.
+### 3.8 Preview and sharing
 
-**HTML**          -> HTML content displayed in the header.
+Users can preview the form and inspect its appearance using the available device layouts. The Share option opens the sharing configuration for a Form. Available link settings include link type and, where enabled, expiry and submission-limit settings.
 
-**CSS**           -> CSS used to style the header content.
+## 4. Accessing the Forms module
 
-**Script**        -> JavaScript used for header behaviour.
+Follow these steps to open the Forms module.
 
-#### Body
+1. Open the application login page.
+2. Enter your work email address.
+3. Enter your password.
+4. Select **Login** to access the application.
+5. After the application opens, look at the navigation bar on the left side.
+6. Go to the **Settings** icon at the bottom of the left navigation bar.
+7. Select **Forms** from the settings options.
+8. The Forms landing page opens.
 
-The body contains sections. Sections are used to group related fields.
+> **Note:** Use your organization-provided work email address and password. If you cannot log in, contact your application administrator or follow your organization's account-access process.
 
-A user can:
+## 5. Understanding the Forms landing page
 
--   Add a section.
--   Edit or delete a section.
--   Add a new field to a section.
--   Add a placeholder block to a section.
--   Drag fields to change their order.
--   Move sections up, down or between columns where the layout allows
-    it.
+The Forms landing page displays the forms available to you in a table. It is the starting point for creating a form or opening an existing one.
 
-#### Section configuration
+![Forms landing page](images/forms-landing-page.webp)
 
-A section has layout and data settings.
+### 5.1 Landing page controls
 
-**Section label**           -> Configure the label in the tenant's available languages. This is the name shown for the section.
+- **Search** – enter a search term to find a form in the listing.
+- **Filter** – open the filter panel and narrow the listing using the available filter fields.
+- **Add Form** – open the form creation window.
+- **Table columns** – display information such as serial number, form ID, name, status and description. The available columns can depend on the table configuration.
+- **Column sorting** – use the sorting controls in a column heading to change the order of the records.
+- **Row actions** – use the action menu at the end of a row to access the available actions, such as editing or deleting a form.
+- **Form ID** – select a form ID to open that form's configuration page.
+- **Pagination** – move between result pages and change the number of rows displayed per page.
 
-**Column layout**           -> Choose One column or Two columns. This controls how the section is arranged on the page.
+The landing page in the screenshot shows the form ID, name, status and description. Your table may show additional columns depending on its configuration.
 
-**Column labels**           -> Configure one or two labels depending on the selected column layout. These labels are  displayed for the section columns.
+## 6. Creating a form
 
-**Data layout type**        -> Choose Single section (`object`) or Repeatable section (`array`). This determines whether the section represents one data object or a collection of entries.
+### 6.1 Open the Add Form window
 
-**Expandable section**      -> Turn this on or off for an array section. It controls whether the repeatable section uses the expandable presentation.
+1. On the Forms landing page, select **Add Form**.
+2. The Add Form modal window appears.
+3. Enter the required details.
 
-**Custom logic**            -> Configure custom JavaScript logic for the section.
+![Add Form modal](images/add-form-modal.webp)
 
+### 6.2 Complete the form details
 
-#### DataLayout Type
+The Add Form window contains the following fields:
 
-**Single section (`object`)**
+| Field | Description | Required |
+|---|---|---|
+| Name | Enter a meaningful name to identify the form. | Yes |
+| Type | Select **Form** or **Response page**. | Yes |
+| Linked module | Select the application module associated with the form. This field is displayed for a Form. | Yes for Form |
+| Status | Select the available status. The initial value shown in the creation window is Draft. | Yes |
+| Description | Enter a short description explaining the purpose of the form. The field allows up to 100 characters. | No |
 
-* Use this when the user enters one set of values for the section. For
-example, a section containing one set of contact details.
+### 6.3 Understand the form type
 
-**Repeatable section (`array`)**
+**Form**
 
-* Use this when the user may need to enter multiple sets of values. For
-example, a section containing several address or item entries.
+Choose **Form** when you need to collect information from users. Select the relevant linked module, such as the module associated with the business process. The linked module is required for this type.
 
-* For an array section, the expandable setting controls how the repeated
-entries are presented. Choose the structure based on how the information
-should be entered and displayed.
+**Response page**
 
-### 4.3 Add and configure fields
+Choose **Response page** when you need a page to display as a response in a form-related process. The Linked module field is not required for this type. The configuration options shown after creation differ from those of a regular Form.
 
-* Fields are added inside a section. Select **Add field** and choose **New
-field** to open the field configuration panel. Choose **Placeholder**
-when a blank layout block is needed instead of an input field.
+Choose the type carefully. It determines which configuration options are available later.
 
-* The field configuration is stored as part of the form schema and is used
-by the form renderer.
+### 6.4 Add the form
 
-* The field settings available in the current implementation include:
+1. Check that the name and type are correct.
+2. If you selected Form, make sure that a linked module is selected.
+3. Check the status and description.
+4. Select **Add**.
+5. The modal closes and the new item is added to the Forms table.
+6. Find the newly created item and select its **Form ID** to open the configuration page.
 
-**Field name**             -> Identifies the field in the form data.
+If the Add button is unavailable, check the required fields and any validation messages displayed in the modal.
 
-**Display type**           -> Determines the field control displayed to the user. Select from the options available in the field configuration panel.
+## 7. Understanding the form configuration page
 
-**Label**                  -> Text displayed for the field. Labels can be configured for the languages enabled for the tenant.
+After selecting the Form ID in the landing page, the form configuration page opens. This is where you design the form and configure its behaviour.
 
-**Required**               -> Marks the field as mandatory.
+![Form configuration page](images/form-configuration-page.webp)
 
-**Show**                   -> Controls whether the field is configured to be shown.
+The page is organized into the following areas.
 
-**Read-only**              -> Prevents the user from editing the field value.
+### 7.1 Form details panel
 
-**Tooltip**                -> Adds help information to the field. Tooltip content can be configured by language.
+The left panel contains the basic form details:
 
-**Reference settings**     -> Allows a field to use reference-based configuration instead of only manual configuration.
+- **Name** – identifies the form.
+- **Type** – shows whether the item is a Form or Response page.
+- **Linked module** – identifies the application module connected to the Form.
+- **Status** – controls the form status using the available status options.
+- **Description** – provides a short description of the form.
 
-**Lookup settings**        -> Configures lookup behaviour, including the source module or instance, search limits, URL and data remapping options.
+Some form details may be read-only depending on the form's state or the current configuration.
 
-**Visibility rule**        -> Configures conditions that determine whether the field should be shown or hidden.
+### 7.2 Template tab
 
-**Validation rule**        -> Enables field validation settings and a validation message.
+The Template tab is used to build the form structure. It contains the Header, Body and Footer areas.
 
-**User role**              -> Allows field configuration to be associated with selected user roles.
+- **Header** – content displayed at the top of the selected form step.
+- **Body** – the main area that contains sections and fields.
+- **Footer** – content displayed at the bottom of the selected form step.
 
-**Label position**         -> Controls the field label position.
+### 7.3 Theme tab
 
-*note:* the exact display-type choices depend on the options shown in the field
-configuration panel. Select the display type that matches the kind of
-information the user must enter.
+The Theme tab is used to customize the form's main colours.
 
-#### How field settings work together
+- **Primary colour** – the main colour used by form controls and primary elements.
+- **Secondary colour** – a supporting colour used by the form theme.
+- **Hover colour** – the colour used for hover styling.
 
--   The field name identifies the value in the form data.
--   The display type controls how the field is presented.
--   The label tells the user what information to enter.
--   Required and validation settings control whether the entered value
-    is acceptable.
--   Visibility rules control when the field is displayed.
--   Read-only controls whether the user can change the value.
--   Tooltip content provides additional instructions.
+Review the selected colours in Preview to make sure that the form remains easy to read.
 
-A field's settings should match the information being collected. For
-example, a mandatory field should have a clear label so the user knows
-what must be entered.
+### 7.4 Rules tab
 
-### 4.4 Arrange fields
+The Rules tab provides form-level script areas:
 
-Fields can be moved within their section using the drag handle. The
-builder maintains the field order for the selected layout.
+- **Onload** – runs when the form is initialized or loaded.
+- **Onsubmit** – runs during the submission flow after validation passes.
 
-A field can also be edited or removed from the section. A placeholder
-block can be used when spacing or a blank content area is required.
+These are form-level rules. They are different from the Custom logic tab available while configuring an individual field.
 
-### 4.5 Configure steps
+Only users who understand the required JavaScript behaviour should add scripts. Incorrect scripts may affect form loading or submission. Test the form in Preview before using it.
 
-A form can be divided into multiple steps. Step configuration is opened
-using the settings icon beside the step selector.
+### 7.5 Step selector and step settings
 
-Users can:
+The step selector allows you to choose which form step you are configuring. The settings icon beside the selector opens step configuration.
 
--   Add a step.
--   Change a step name.
--   Reorder steps by dragging them.
--   Delete a step, provided at least one step remains.
+You can:
 
-The selected step is used to configure that step's header and body
-sections. During form use, the user moves through the configured steps.
+- Add a step.
+- Change a step name.
+- Reorder steps.
+- Delete a step, provided at least one step remains.
 
-Each step should contain the sections and fields needed for that part of
-the process. Before saving, check that every configured step has a valid
-section layout.
+The header, body sections and footer are configured for the selected step. Select the correct step before making changes.
 
-### 4.6 Configure the theme
+### 7.6 Preview, Share, Cancel and Save
 
-The Theme tab controls the main colours used by the rendered form.
+- **Preview** – opens a preview of the configured form. The preview includes a device-layout selector so you can inspect the form using the available display sizes. Preview is useful for checking field placement, labels, spacing, header, footer and theme before saving or sharing.
+- **Share** – opens the sharing options for a Form. Use the available settings to configure the link. The options shown may include Static or Dynamic link type, link expiry and submission limits. Dynamic-link availability may depend on the current configuration; the interface may instruct you to switch to Static when a dynamic link is unavailable.
+- **Cancel** – leaves the configuration page without saving the current changes. If there are unsaved changes, the application may ask you to confirm whether to discard them.
+- **Save** – saves the form configuration. Save your changes after completing the required configuration.
 
-**Primary colour** -> Main colour used by the form controls and primary elements.
-**Secondary colour** -> Supporting colour used by the form theme.
-**Hover colour** -> Colour used for hover styling.
+The Share option is not displayed in the same way for a Response page. The normal form-sharing workflow described here applies to a Form.
 
-The selected theme is applied by the form renderer when the form is
-loaded.
+## 8. Configuring the form header
 
-### 4.7 Configure rules
+The header appears at the top of the selected form step. Use it for content that should be displayed before the form body, such as a form title, a short instruction or other introductory information.
 
-The Rules tab provides two script areas.
+### 8.1 Add a header
 
-**Onload** -> Runs when the form is initialized or loaded. It executes the configured logic during form loading.
-**Onsubmit** -> Runs when the form is submitted after validation passes. It executes the configured logic during submission.
+1. Open the **Template** tab.
+2. Locate the **Header** area.
+3. Select **Add header**.
+4. The header configuration panel opens.
+5. Enter the header details and add the required HTML, CSS and JavaScript.
+6. Save the header configuration.
 
-These areas are intended for users who need custom behaviour. Only enter
-JavaScript that has been reviewed and tested. Incorrect script can
-affect the form's operation.
+A header can be edited or deleted after it has been added. The builder supports one header for a step.
 
-### 4.8 Configure the footer
+### 8.2 Header configuration fields
 
-The footer appears at the bottom of the selected form step. A user can
-add, edit or delete the footer configuration.
+| Field | Purpose |
+|---|---|
+| Header name | Required name used to identify the header configuration. |
+| Description | Short explanation of the header. |
+| Input type | Identifies the content as a Custom element. This field is read-only. |
+| HTML | Defines the content that appears in the header. |
+| CSS | Defines the visual styling of the header content. |
+| Script | Defines JavaScript behaviour for the header. |
+
+### 8.3 Example header HTML
+
+The following is a simple example. You can change the text to match your form.
+
+```html
+<div class="form-header">
+  <h2>Equipment order form</h2>
+  <p>Complete the details below to submit your equipment request.</p>
+</div>
+```
+
+### 8.4 Example header CSS
+
+```css
+.form-header {
+  padding: 16px 20px;
+  background: #f4f8f7;
+  border-bottom: 1px solid #dce7e4;
+}
+
+.form-header h2 {
+  margin: 0 0 8px;
+  font-size: 22px;
+  color: #183b36;
+}
+
+.form-header p {
+  margin: 0;
+  font-size: 14px;
+  color: #52635f;
+}
+```
+
+### 8.5 Header script
+
+The Script field is for JavaScript behaviour that is required by the custom header. A static title and description do not need JavaScript, so leave the Script field empty when no interactive behaviour is required.
+
+If a script is necessary, make sure it is compatible with the form environment and test it in Preview. Do not add code that depends on undocumented global variables or application internals.
+
+## 9. Configuring the form body
+
+The Body is the main area of the form. It contains sections, and each section contains the fields that collect information.
+
+### 9.1 Add a section
+
+1. Open the **Template** tab.
+2. Locate the **Body** area.
+3. Select **Add section**.
+4. The section configuration drawer opens.
+5. Choose the configuration option and enter the section details.
+6. Select **Add** to place the section in the form.
+
+You can edit or delete a section after it has been created. Sections can also be moved to change their order where the layout allows it.
+
+### 9.2 Configure a section
+
+The section configuration includes layout and data settings.
+
+| Setting | Description |
+|---|---|
+| Section label | Name displayed for the section. Labels can be configured for the languages enabled for the tenant. |
+| Column layout | Select One column or Two columns to control how fields are arranged. |
+| Column labels | Configure the label for each column. The available labels depend on the selected column layout. |
+| Data layout type | Select `object` for one set of values or `array` for repeatable entries. |
+| Expandable section | For an array section, choose whether repeated entries use an expandable presentation. |
+| Custom logic | Configure custom JavaScript logic for the section, if required. |
+
+### 9.3 Choose a one-column or two-column layout
+
+**One column**
+
+Choose One column when fields should be displayed vertically in a single column. This is useful for forms with longer fields or when a simple top-to-bottom layout is preferred.
+
+**Two columns**
+
+Choose Two columns when related fields can be displayed side by side. Configure the column labels as required. The section configuration also provides an option to use a single header for both columns.
+
+Check the layout in Preview, especially when the form will be used on smaller screens.
+
+### 9.4 Choose the data layout type
+
+**Object**
+
+Choose `object` when the section contains one set of information.
+
+Example: A requester details section containing one name, one email address and one phone number.
+
+**Array**
+
+Choose `array` when the user may need to enter more than one set of information.
+
+Example: An order items section where the user may add multiple items.
+
+For an array section, configure whether the repeated entries should be expandable.
+
+- **Array with expandable enabled** – each repeated entry is displayed in an expandable section.
+- **Array with expandable disabled** – repeated entries are displayed without the expandable section presentation.
+
+Do not select an array only for visual reasons. Use it when the data represents a list of repeated records.
+
+### 9.5 Add fields to a section
+
+1. Find the section in the Body area.
+2. Select **Add field** inside that section.
+3. Choose the option to create a new field.
+4. The Add field panel opens.
+5. Configure the field using the available tabs.
+6. Complete the required settings and select **Add**.
+7. The field appears inside the selected section.
+
+Use the edit control on an existing field when you need to change its configuration. Use the available delete control when a field is no longer required.
+
+A Placeholder can be added when a blank layout block is needed instead of an input field.
+
+## 10. Configuring a field
+
+The Add field panel contains four tabs:
+
+1. Configuration
+2. Visibility rule
+3. Field validation
+4. Custom logic
+
+![Add field configuration panel](images/add-field-configuration.webp)
+
+The available settings can vary according to the selected input type. Configure the field name and input type first, then complete the settings relevant to that field.
+
+### 10.1 Configuration tab
+
+The Configuration tab contains the basic details and presentation settings for a field.
+
+| Setting | Description |
+|---|---|
+| Field name | Required identifier for the field. It is used to identify the field in the form data. Use a clear, unique name. |
+| Source | Identifies the source associated with the field when a source is applicable. |
+| Label name | Text displayed to the user. The panel can provide separate labels for the languages enabled for the tenant. |
+| Description | Additional information describing the field. |
+| Input type | Required selection that determines the type of control displayed to the user. |
+| Hide field | Controls whether the field is hidden from the form display. |
+| Show placeholder as label | Uses the placeholder as the field's label presentation. |
+| Read only | Displays the field without allowing the user to edit its value. |
+| Tooltip description | Adds help information that the user can view for the field. |
+
+#### Field name
+
+Enter a meaningful name that identifies the information being collected.
+
+Example: `requesterName`, `deliveryAddress` or `itemQuantity`.
+
+Avoid using the same field name for different fields in the same data structure. A clear field name also makes it easier to understand the form configuration later.
+
+#### Source
+
+Use Source when the field needs a source reference as part of its configuration. The exact source behaviour depends on the selected input type and the options available in the panel.
+
+#### Label name
+
+Enter the label that the person filling out the form should see. If multiple tenant languages are enabled, provide a label for each language that the form must support.
+
+For example:
+
+- English: Requester name
+- French: Nom du demandeur
+- Spanish: Nombre del solicitante
+
+Use a label that clearly tells the user what information is expected.
+
+#### Description
+
+Enter additional information when the label alone is not enough to explain the field. Keep the description short and relevant.
+
+#### Input type
+
+Select the input type that matches the information the user needs to provide. The available choices depend on the field configuration options.
+
+Examples of common field purposes include:
+
+- Text input for short text.
+- Text area for longer text.
+- Number input for numeric values.
+- Date input for dates.
+- Dropdown or radio options when the user must choose from a list.
+- Checkbox when the user must select an option.
+- Lookup when the value must be selected from available application data.
+
+The exact options shown in the application should be used as the source of truth. Some input types provide additional settings after they are selected.
+
+#### Hide field
+
+Enable this when the field should not be displayed in the form. Do not use this as a replacement for a visibility rule when the field must appear only under certain conditions.
+
+#### Show placeholder as label
+
+Enable this when the placeholder should also be used as the label presentation. Make sure the field remains understandable and accessible to the person completing the form.
+
+#### Read only
+
+Enable Read only when the user should be able to see the field value but should not change it.
+
+For example, a value populated by the application may need to be displayed without allowing manual changes.
+
+#### Tooltip description
+
+Enable the tooltip option when users need extra guidance. Provide a short explanation that helps them understand what to enter.
+
+### 10.2 Input-type-specific settings
+
+After selecting an input type, additional configuration options may be displayed. These options depend on the selected type.
+
+For example, a selection field may require its available options to be configured, while a lookup field may require source or lookup settings. A field that supports reference configuration may expose reference-related options.
+
+Review all options that appear after selecting the input type. Do not assume that every input type has the same settings.
+
+### 10.3 Visibility rule tab
+
+The Visibility rule tab is used to control when a field should be displayed or hidden based on conditions.
+
+A visibility rule is useful when a field is relevant only after a user makes a particular selection.
+
+**Example**
+
+Imagine a form that asks:
+
+- Is equipment required? – Yes or No.
+- Equipment details – additional information about the required equipment.
+
+The Equipment details field is relevant only when the user selects Yes. A visibility rule can be configured so that the field is shown when the condition is satisfied.
+
+When configuring a visibility rule:
+
+1. Open the field configuration panel.
+2. Select **Visibility rule**.
+3. Configure the condition using the controls available in the panel.
+4. Select the field or value that the condition depends on, where the panel provides that option.
+5. Configure the required comparison or condition.
+6. Save the field configuration.
+7. Test both outcomes in Preview.
+
+Check the behaviour when the condition is true and when it is false. A field should not remain visible when the condition says it should be hidden.
+
+The exact condition operators and controls depend on the options provided by the application. Configure only the options displayed in the panel.
+
+### 10.4 Field validation tab
+
+The Field validation tab is used to define validation behaviour for an individual field. Validation helps ensure that the information entered by the user meets the form's requirements.
+
+For example, a field may need to meet a particular condition before the user can continue or submit the form.
+
+A field can have validation enabled and a validation message that explains the problem to the user. The validation rule is evaluated as part of the form's validation flow.
+
+When configuring field validation:
+
+1. Open the field configuration panel.
+2. Select **Field validation**.
+3. Configure the validation using the options available in the panel.
+4. Enable the validation rule when the field requires it.
+5. Provide a clear validation message if the panel asks for one.
+6. Save the field configuration.
+7. Open Preview and test valid and invalid values.
+
+**Good validation messages** explain what the user should correct.
+
+For example:
+
+- Enter a valid quantity.
+- Select a delivery date.
+- Provide a valid email address.
+
+Avoid messages such as “Invalid input” when a more useful explanation can be provided.
+
+Do not assume that every input type supports the same validation options. The available validation controls depend on the selected field type and the current panel configuration.
+
+### 10.5 Custom logic tab
+
+The Custom logic tab is intended for field-specific behaviour that cannot be handled using the standard field configuration alone.
+
+Use it only when the required behaviour needs custom logic. Standard settings such as labels, required status, visibility and read-only should be configured through their respective controls whenever possible.
+
+When using Custom logic:
+
+1. Open the field configuration panel.
+2. Select **Custom logic**.
+3. Review the available controls or editor.
+4. Add the required logic using the expected format.
+5. Save the field configuration.
+6. Test the field in Preview, including the conditions under which the logic should run.
+
+Custom logic can affect how a field behaves. Incorrect code may cause unexpected behaviour or errors. Use scripts that have been reviewed and tested, and do not assume undocumented variables or application functions are available.
+
+The exact editor fields and execution options should be followed as displayed in the application.
+
+### 10.6 How the four field tabs work together
+
+The four tabs have different responsibilities:
+
+| Tab | Main responsibility |
+|---|---|
+| Configuration | Defines the field identity, label, input type and basic behaviour. |
+| Visibility rule | Defines when the field should appear or be hidden. |
+| Field validation | Defines checks that determine whether the entered value is acceptable. |
+| Custom logic | Adds field-specific behaviour when standard settings are not sufficient. |
+
+For example, an Equipment details field may be configured as follows:
+
+- Configuration – field name `equipmentDetails`, label “Equipment details”, and a suitable input type.
+- Visibility rule – show the field only when “Equipment required?” is Yes.
+- Field validation – require the user to provide the necessary details when the field is visible.
+- Custom logic – use only if an additional field-specific behaviour is required.
+
+Always test the complete behaviour after configuring the tabs. A field may be configured correctly in one tab but still behave incorrectly if its conditions conflict with another setting.
+
+## 11. Configuring the form footer
+
+The footer appears at the bottom of the selected form step. Use it for supporting content that should appear after the body, such as instructions, contact information or other form-related content.
+
+### 11.1 Add a footer
+
+1. Open the **Template** tab.
+2. Locate the **Footer** area.
+3. Select **Add footer**.
+4. Enter the footer details.
+5. Add the required HTML, CSS and JavaScript.
+6. Save the footer configuration.
+
+A footer can be edited or deleted after it has been added.
+
+### 11.2 Footer configuration fields
 
 The footer uses the same configuration fields as the header:
 
--   Name
--   Description
--   Input type
--   HTML
--   CSS
--   Script
+| Field | Purpose |
+|---|---|
+| Footer name | Required name used to identify the footer configuration. |
+| Description | Short explanation of the footer. |
+| Input type | Identifies the content as a Custom element. This field is read-only. |
+| HTML | Defines the content displayed in the footer. |
+| CSS | Defines the visual styling of the footer content. |
+| Script | Defines JavaScript behaviour for the footer. |
 
-The configured HTML is rendered in the footer. CSS is applied to style
-it, and the script is executed by the renderer.
+### 11.3 Example footer HTML
 
-### 4.9 Preview the form
+```html
+<div class="form-footer-content">
+  <p>Please review your information before submitting the form.</p>
+  <p>For assistance, contact your application administrator.</p>
+</div>
+```
 
-Select **Preview** to view the form as it will appear to the user.
+### 11.4 Example footer CSS
 
-The preview provides a way to check:
+```css
+.form-footer-content {
+  padding: 16px 20px;
+  border-top: 1px solid #dce7e4;
+  color: #52635f;
+  font-size: 13px;
+  text-align: center;
+}
 
--   Field labels and field order.
--   Section arrangement.
--   Step navigation.
--   Header and footer content.
--   Theme colours.
--   Overall page layout.
+.form-footer-content p {
+  margin: 4px 0;
+}
+```
 
-The preview can be switched between the available device layouts. Review
-the form before saving or sharing it.
+### 11.5 Footer script
 
-### 4.10 Share and configure the form link
+Use the Script field only when the footer needs JavaScript behaviour. A static footer does not need a script. Test any custom script in Preview before using the form.
 
-The Share option is available for Form type. It opens the form link
-window.
+## 12. Previewing the form
 
-The current link configuration includes:
+Preview allows you to inspect the form as it will appear when used.
 
-**Link type**           -> Choose Static link or Dynamic link.
+1. Select **Preview** from the configuration page.
+2. The preview page opens.
+3. Use the device selector to switch between the available preview layouts.
+4. Review the header, sections, fields, footer and theme.
+5. Test visibility rules and field validation.
+6. Return to the configuration page if changes are required.
+7. Save the configuration after making changes.
 
-**Set expiry**          -> Enables an expiry period for the link.
+Before sharing a form, check that:
 
-**Expiration period**   -> Number of days before the link expires.
+- All required fields are present.
+- Field labels are clear.
+- The sections and columns are arranged correctly.
+- Repeatable sections behave as expected.
+- Visibility rules show and hide the correct fields.
+- Validation messages are understandable.
+- Header and footer content is displayed correctly.
+- The form is readable in the available device layouts.
 
-**Expiry form**         -> Form selected for the expiry flow.
+Preview is a testing view. It should not be treated as proof that every live-link access condition has been satisfied.
 
-**Set submission limit** -> Enables a daily submission limit.
+## 13. Sharing the form
 
-**Specify limit**        -> Maximum number of submissions allowed per day.
+The Share option is available for a regular Form.
 
-**Submission-limit form** -> Form selected for the submission-limit flow.
+1. Open the form configuration page.
+2. Select **Share**.
+3. Review the sharing options.
+4. Select the link type available for your use case.
+5. Configure expiry or submission-limit settings if required and available.
+6. Save or apply the link settings using the controls shown in the application.
+7. Use the generated link as permitted by your organization's process.
 
+### 13.1 Link types
 
-* When the link type is Static, the share window displays the link and
-provides a Copy action.
+The sharing interface provides Static and Dynamic link options.
 
-* The current share window displays a message that dynamic links are not
-available and asks the user to switch to Static to get a link.
+- **Static link** – the interface can display a link that can be copied and shared.
+- **Dynamic link** – availability depends on the current configuration. If it is unavailable, the interface may display a message asking you to switch to Static to obtain a link.
 
-* The renderer checks the form status, configured daily submission limit
-and link expiry before allowing the form flow to continue. If a check
-fails, the configured follow-up form is used when one has been selected.
+Follow the message shown in the sharing window rather than assuming that both link types are available for every form.
 
-## 5. Workflow: Creating and Configuring a Form
+### 13.2 Link expiry
 
-Follow these steps to create a form.
+When link expiry is enabled, the form link is accepted only within the configured expiry period. After the expiry period has passed, the normal form link may no longer open the original form.
 
-1.  Open the Forms module.
-2.  Select the option to create a new form.
-3.  Enter the form name.
-4.  Select **Form** as the type.
-5.  Select the linked module.
-6.  Choose the required status and enter a description.
-7.  Create the form and open its configuration page.
-8.  Open the **Template** tab.
-9.  Configure the header if the form needs one.
-10. Add sections to the body.
-11. Select the column layout for each section.
-12. Choose whether each section is a single section or a repeatable
-    section.
-13. Add fields to the sections.
-14. Configure each field's name, display type, label and other required
-    settings.
-15. Arrange the fields and sections in the required order.
-16. Configure the steps if the form needs more than one page.
-17. Open the **Theme** tab and set the form colours.
-18. Open the **Rules** tab and add onload or onsubmit logic if required.
-19. Configure the footer if the form needs one.
-20. Select **Preview** and check the form on the available device
-    layouts.
-21. Save the configuration.
-22. Open **Share** and configure the link settings if the form needs to
-    be shared.
+### 13.3 Submission limit
 
-## 6. How the Configuration Works Together
-The form is built from a set of connected configuration parts.
+When a submission limit is enabled, the form checks the number of submissions against the configured limit. If the limit has been reached, the configured submission-limit response behaviour may be used.
 
-**Form details**       -> Controls the form name, type, linked module, status and description. These details identify the form and determine which configuration options are available.
+Make sure that the expiry and submission-limit settings match the business requirement before sharing the link.
 
-**Schema**             -> Controls field definitions and field settings. It stores the fields that can be rendered and the values they collect.
+## 14. Saving and maintaining a form
 
-**Layout configuration** -> Controls sections, columns and field placement. It determines where the fields appear on the page.
+Save the form after completing or updating its configuration.
 
-**Data layout type**    -> Defines an `object` or `array` structure. It determines whether a section holds one set of values or repeated entries.
+Before leaving the configuration page:
 
-**Step options**        -> Controls step names and order. It determines how the form is divided into pages.
+1. Check the form details.
+2. Review the Template, Theme and Rules tabs.
+3. Check each step.
+4. Preview the form.
+5. Correct any missing or incorrect configuration.
+6. Select **Save**.
+7. If you choose to leave without saving, read the discard confirmation carefully before confirming.
 
-**Header and footer**   -> Contains HTML, CSS and JavaScript. It adds custom content around the form body for each step.
+Use the Forms landing page to return to the form later. Select its Form ID to open the configuration page again.
 
-**Theme**               -> Controls primary, secondary and hover colours. It determines the appearance of the rendered form.
+## 15. Practical example: equipment order form
 
-**Rules**               -> Contains onload and onsubmit scripts. It adds custom behaviour at the relevant point in the form flow.
+The following example shows how the Forms module can be used to create a simple equipment order form.
 
-**Link configuration**   -> Controls link type, expiry and submission limit. It determines how a user accesses the form through its link.
+### 15.1 Create the form
 
-* The schema defines the fields. The layout configuration places those fields into sections and columns. Step options determine which page contains each section. The renderer reads these configurations and displays the form. Theme, header, footer and rules are applied as part of the rendering process.
+- Name: Equipment order form
+- Type: Form
+- Linked module: Select the relevant order-related module available in your application.
+- Status: Draft
+- Description: Collect equipment order details.
 
-## 7. Using the Form
+### 15.2 Configure the header
 
-When a user opens a form:
+Add a header with the title “Equipment order form” and a short instruction explaining that the user should provide the required order details.
 
-1.  The form renderer loads the form configuration.
-2.  The configured theme is applied.
-3.  The form schema is used to prepare the field data.
-4.  The first configured step is displayed.
-5.  The header, sections, fields and footer for that step are rendered.
-6.  The user enters information and moves between steps.
-7.  The configured validation is checked when the user moves to the next
-    step or submits the form.
-8.  After validation passes, the onsubmit rule runs if one is
-    configured.
-9.  Outside preview mode, the submission flow records a form log.
+### 15.3 Add body sections
 
-The form renderer also checks the form status, daily submission limit and link expiry when the form is opened through its normal link.
+Create sections such as:
 
-## 8. Important Notes
+- Requester details
+- Equipment details
+- Delivery details
 
--   A Form requires a linked module. A Response page does not use the
-    linked-module field.
--   The form type determines which builder and sharing options are
-    available.
--   At least one step must remain in the step configuration.
--   Each step should have a valid section layout before the form is
-    saved.
--   Field display types and their detailed options are selected from the
-    field configuration panel.
--   Active forms are placed in read-only mode in the configuration page
-    by the current implementation.
--   Preview is for checking the form layout and behaviour. Form
-    submission logging is skipped in preview mode.
--   Dynamic link sharing is shown as unavailable in the current share
-    window. Use a Static link when a shareable link is required.
--   Custom JavaScript in field, section, header, footer or form rules
-    should be tested before the form is made available to users.
+Choose a one-column or two-column layout based on the information in each section.
+
+### 15.4 Add fields
+
+Example fields may include:
+
+| Section | Example fields |
+|---|---|
+| Requester details | Requester name, email address, department |
+| Equipment details | Equipment name, quantity, item description |
+| Delivery details | Delivery address, required delivery date |
+
+Select an appropriate input type for each field and configure its label and other required settings.
+
+### 15.5 Configure conditional behaviour
+
+If additional equipment details are required only when a user selects a particular option, configure a visibility rule for the dependent field. Add validation where the user must provide the required information.
+
+### 15.6 Configure the footer and theme
+
+Add a footer with any supporting instructions. Select the theme colours that match the intended form appearance.
+
+### 15.7 Preview and save
+
+Preview the form using the available device layouts. Check the fields, layout, visibility and validation. Save the form after confirming that it behaves as expected.
+
+## 16. Important usage notes
+
+- A Form requires a linked module. A Response page does not use the linked-module field.
+- The form type is selected during creation and determines the configuration options available later.
+- The field options can vary according to the selected input type.
+- Use `object` for one set of section data and `array` for repeatable entries.
+- The expandable-section setting applies to array sections.
+- Visibility rules and validation should be tested using Preview.
+- Header and footer scripts should be added only when custom behaviour is required.
+- Form-level Onload and Onsubmit rules are different from field-level Custom logic.
+- Save changes before leaving the configuration page.
+- Check link expiry and submission-limit settings before distributing a form link.
+- The exact options available can depend on the application configuration and the permissions assigned to your account.
