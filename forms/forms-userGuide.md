@@ -160,7 +160,7 @@ The Forms landing page displays the forms available to you in a table. It is the
 2. The Add Form modal window appears.
 3. Enter the required details.
 
-![Add Form modal](images/addForm-modal-window.png)
+![Add Form modal-form](images/addForm-form-type.png)  ![Add Form modal-response page](images/addForm-modal-window.png) 
 
 ### 6.2 Complete the form details
 
